@@ -1,0 +1,5 @@
+{
+  "title": "Module 5. Ownership",
+  "summary": "Solve the handover problem. Stay in control of your own codebase with a tripwire in AGENTS.md, a Ctrl+F code map in docs/README.md, and compact architecture decisions in developerlog.md.",
+  "order": 5
+}

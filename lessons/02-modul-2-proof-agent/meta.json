@@ -1,0 +1,5 @@
+{
+  "title": "Modul 2. Proof Agent",
+  "summary": "Ta steget fra tekstregler til Node skript. Bygg ditt første sjekkskript med copy-guard, se hvorfor egenkontroll feiler, og sett opp en uavhengig kontrollagent mot demo-app.",
+  "order": 2
+}

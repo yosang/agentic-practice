@@ -1,0 +1,5 @@
+{
+  "title": "Modul 4. Orkestrering",
+  "summary": "Lær hvordan du lagrer tilstand mellom økter, kjeder sammen bygging og uavhengig kontroll, setter opp regler og hooks, og legger sjekkene i GitHub Actions.",
+  "order": 4
+}

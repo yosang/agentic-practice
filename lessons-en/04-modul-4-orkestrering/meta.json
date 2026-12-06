@@ -1,0 +1,5 @@
+{
+  "title": "Module 4. Orchestration",
+  "summary": "Learn how to save state between sessions, chain building and independent verification together, set up rules and hooks, and run your checks in GitHub Actions.",
+  "order": 4
+}

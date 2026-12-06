@@ -1,0 +1,5 @@
+{
+  "title": "Module 2. Proof Agent",
+  "summary": "Move from text rules to Node scripts. Build your first check script with copy-guard, see why self checking fails, and set up an independent reviewer agent against demo-app.",
+  "order": 2
+}
