@@ -10,9 +10,16 @@
             <h1>Status Mine oppgaver</h1>
             <p>En enkel demo laget for å teste skriptsjekker i workshopen.</p>
             <p>Frontend, Backend, Test</p>
+            <div role="group" aria-label="Filtrer oppgaver">
+                <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+                <button type="button" data-filter="active" aria-pressed="false">Aktive</button>
+                <button type="button" data-filter="completed" aria-pressed="false">Ferdige</button>
+            </div>
             <ul id="list"></ul>
         </main>
         <script>
+            let currentFilter = "all";
+
             /**
              * Updates a task's done status on the server.
              * @param {number} id
@@ -32,35 +39,53 @@
                 return res.json();
             }
 
-            fetch("/api/tasks")
-                .then((res) => res.json())
-                .then((data) => {
-                    const list = document.getElementById("list");
-                    data.tasks.forEach((task) => {
-                        const li = document.createElement("li");
-                        const label = document.createElement("label");
-                        const checkbox = document.createElement("input");
-                        checkbox.type = "checkbox";
-                        checkbox.checked = Boolean(task.done);
-
-                        checkbox.addEventListener("change", async () => {
-                            const nextDone = checkbox.checked;
-                            checkbox.disabled = true;
-                            try {
-                                await updateTaskDone(task.id, nextDone);
-                            } catch {
-                                checkbox.checked = !nextDone;
-                            } finally {
-                                checkbox.disabled = false;
-                            }
-                        });
-
-                        label.appendChild(checkbox);
-                        label.appendChild(document.createTextNode(` ${task.title}`));
-                        li.appendChild(label);
-                        list.appendChild(li);
-                    });
+            /**
+             * Fetches and renders tasks for the selected status filter.
+             * @param {string} status
+             */
+            async function loadTasks(status = currentFilter) {
+                currentFilter = status;
+                document.querySelectorAll("[data-filter]").forEach((btn) => {
+                    btn.setAttribute("aria-pressed", String(btn.dataset.filter === currentFilter));
                 });
+
+                const res = await fetch(`/api/tasks?status=${encodeURIComponent(currentFilter)}`);
+                const data = await res.json();
+                const list = document.getElementById("list");
+                list.innerHTML = "";
+
+                data.tasks.forEach((task) => {
+                    const li = document.createElement("li");
+                    const label = document.createElement("label");
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = Boolean(task.done);
+
+                    checkbox.addEventListener("change", async () => {
+                        const nextDone = checkbox.checked;
+                        checkbox.disabled = true;
+                        try {
+                            await updateTaskDone(task.id, nextDone);
+                            await loadTasks(currentFilter);
+                        } catch {
+                            checkbox.checked = !nextDone;
+                        } finally {
+                            checkbox.disabled = false;
+                        }
+                    });
+
+                    label.appendChild(checkbox);
+                    label.appendChild(document.createTextNode(` ${task.title}`));
+                    li.appendChild(label);
+                    list.appendChild(li);
+                });
+            }
+
+            document.querySelectorAll("[data-filter]").forEach((btn) => {
+                btn.addEventListener("click", () => loadTasks(btn.dataset.filter));
+            });
+
+            loadTasks("all");
         </script>
     </body>
 </html>
