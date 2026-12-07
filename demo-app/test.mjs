@@ -11,6 +11,63 @@ try {
     const body = await tasksRes.json();
     assert.equal(Array.isArray(body.tasks), true);
 
+    const allFilterRes = await fetch(`http://127.0.0.1:${port}/api/tasks?status=all`);
+    assert.equal(allFilterRes.status, 200);
+    const allFilterBody = await allFilterRes.json();
+    assert.equal(allFilterBody.tasks.length, body.tasks.length);
+
+    const emptyStatusRes = await fetch(`http://127.0.0.1:${port}/api/tasks?status=`);
+    assert.equal(emptyStatusRes.status, 200);
+    const emptyStatusBody = await emptyStatusRes.json();
+    assert.equal(emptyStatusBody.tasks.length, body.tasks.length);
+
+    const activeFilterRes = await fetch(`http://127.0.0.1:${port}/api/tasks?status=active`);
+    assert.equal(activeFilterRes.status, 200);
+    const activeFilterBody = await activeFilterRes.json();
+    assert.equal(activeFilterBody.tasks.length > 0, true);
+    assert.equal(
+        activeFilterBody.tasks.every((t) => t.done === false),
+        true,
+    );
+
+    const completedFilterRes = await fetch(`http://127.0.0.1:${port}/api/tasks?status=completed`);
+    assert.equal(completedFilterRes.status, 200);
+    const completedFilterBody = await completedFilterRes.json();
+    assert.equal(completedFilterBody.tasks.length > 0, true);
+    assert.equal(
+        completedFilterBody.tasks.every((t) => t.done === true),
+        true,
+    );
+
+    const invalidFilterRes = await fetch(`http://127.0.0.1:${port}/api/tasks?status=ukjent`);
+    assert.equal(invalidFilterRes.status, 400);
+
+    const uncompleteFirstRes = await fetch(`http://127.0.0.1:${port}/api/tasks/1`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done: false }),
+    });
+    assert.equal(uncompleteFirstRes.status, 200);
+
+    const emptyCompletedRes = await fetch(`http://127.0.0.1:${port}/api/tasks?status=completed`);
+    assert.equal(emptyCompletedRes.status, 200);
+    const emptyCompletedBody = await emptyCompletedRes.json();
+    assert.deepEqual(emptyCompletedBody.tasks, []);
+
+    const restoreFirstRes = await fetch(`http://127.0.0.1:${port}/api/tasks/1`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done: true }),
+    });
+    assert.equal(restoreFirstRes.status, 200);
+
+    const indexRes = await fetch(`http://127.0.0.1:${port}/`);
+    assert.equal(indexRes.status, 200);
+    const indexHtml = await indexRes.text();
+    assert.equal(indexHtml.includes('data-filter="all"'), true);
+    assert.equal(indexHtml.includes('data-filter="active"'), true);
+    assert.equal(indexHtml.includes('data-filter="completed"'), true);
+
     const createRes = await fetch(`http://127.0.0.1:${port}/api/tasks`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

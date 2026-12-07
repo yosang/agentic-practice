@@ -10,3 +10,5 @@ Do not edit code in this phase.
    what data model or API contract is being added, and which edge cases need
    to be handled.
 4. STOP and wait for the user to approve the plan before moving to Phase 2.
+5. Once the user has approved the plan, create `.build-state/<build-id>.json`
+   with `"completedPhases": [1]` and a short summary in `"approvedPlan"`.

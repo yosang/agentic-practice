@@ -26,11 +26,46 @@ function parseTaskId(url) {
     return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
+/**
+ * Filters a task list by status query parameter ("all", "active", or "completed").
+ * Returns null if the status value is not supported.
+ * @param {Array<{ id: number, title: string, done: boolean }>} taskList
+ * @param {string | null} statusParam
+ * @returns {Array<{ id: number, title: string, done: boolean }> | null}
+ */
+function filterTasksByStatus(taskList, statusParam) {
+    const normalized = (statusParam ?? "").trim().toLowerCase() || "all";
+
+    if (normalized === "all") {
+        return taskList;
+    }
+
+    if (normalized === "active") {
+        return taskList.filter((t) => !t.done);
+    }
+
+    if (normalized === "completed") {
+        return taskList.filter((t) => t.done);
+    }
+
+    return null;
+}
+
 export function createServer() {
     return http.createServer((req, res) => {
-        if (req.url === "/api/tasks" && req.method === "GET") {
+        const requestUrl = new URL(req.url ?? "/", "http://localhost");
+
+        if (requestUrl.pathname === "/api/tasks" && req.method === "GET") {
+            const filteredTasks = filterTasksByStatus(tasks, requestUrl.searchParams.get("status"));
+
+            if (filteredTasks === null) {
+                res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+                res.end(JSON.stringify({ error: "Ugyldig statusfilter" }));
+                return;
+            }
+
             res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-            res.end(JSON.stringify({ tasks }));
+            res.end(JSON.stringify({ tasks: filteredTasks }));
             return;
         }
 
