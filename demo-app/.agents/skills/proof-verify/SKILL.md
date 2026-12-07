@@ -1,9 +1,9 @@
 ---
 name: proof-verify
 description: >-
-  Independent review of code changes following the Proof Agent pattern. Always
-  use when three or more files changed, when critical files were touched, or
-  when the user asks for independent verification before a commit.
+    Independent review of code changes following the Proof Agent pattern. Always
+    use when three or more files changed, when critical files were touched, or
+    when the user asks for independent verification before a commit.
 ---
 
 # proof-verify

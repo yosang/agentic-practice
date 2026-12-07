@@ -1,9 +1,9 @@
 ---
 name: copy-guard
 description: >-
-  Mechanical copy check for HTML, Markdown and UI text. Always run after
-  editing text files to catch em dashes, en dashes, middots and colons in
-  headings with exact line numbers.
+    Mechanical copy check for HTML, Markdown and UI text. Always run after
+    editing text files to catch em dashes, en dashes, middots and colons in
+    headings with exact line numbers.
 ---
 
 # copy-guard

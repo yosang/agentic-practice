@@ -46,7 +46,7 @@ if (configPath && fs.existsSync(configPath)) {
 
 // Mark verification as required when many files changed, or when a sensitive file (like server.js) was touched
 const sensitiveHits = changedFiles.filter((file) =>
-    config.thresholds.alwaysVerify.some((pattern) => file.includes(pattern))
+    config.thresholds.alwaysVerify.some((pattern) => file.includes(pattern)),
 );
 
 const shouldVerify =

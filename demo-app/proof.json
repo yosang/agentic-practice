@@ -1,12 +1,12 @@
 {
-  "project": "demo-app",
-  "thresholds": {
-    "minFilesChanged": 3,
-    "alwaysVerify": ["server.js", "auth", ".env", "Dockerfile"]
-  },
-  "rules": [
-    "The /api/admin/export endpoint must always require x-admin-token and return 401 on a missing or invalid token.",
-    "No new routes may expose environment variables or secrets in JSON responses.",
-    "All existing tests in demo-app must still pass."
-  ]
+    "project": "demo-app",
+    "thresholds": {
+        "minFilesChanged": 3,
+        "alwaysVerify": ["server.js", "auth", ".env", "Dockerfile"]
+    },
+    "rules": [
+        "The /api/admin/export endpoint must always require x-admin-token and return 401 on a missing or invalid token.",
+        "No new routes may expose environment variables or secrets in JSON responses.",
+        "All existing tests in demo-app must still pass."
+    ]
 }
