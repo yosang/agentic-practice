@@ -1,0 +1,25 @@
+name: Skills and quality check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run tests in demo-app
+        working-directory: demo-app
+        run: npm test
+
+      - name: Run copy check on demo-app
+        run: node lab/skills/copy-guard/scripts/check-copy.mjs demo-app
